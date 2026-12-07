@@ -1,0 +1,27 @@
+# Uke Plasma Camera
+
+Fedora RPM packaging for Uke's Plasma Camera patches. The build starts from the
+Plasma Camera 26.11.90 archive used by Fedora Rawhide
+(`0b4b8cad855001b781a5a47717182bc7020cb526`) and verifies its SHA-512 before
+applying patches in RPM order. The original Fedora libcamera, Qt and KDE
+libraries are runtime dependencies.
+
+The patches follow the screen direction in the viewfinder and still captures,
+label built-in cameras by location, and support tapping a point on the
+viewfinder to focus it. Tap-to-focus requires libcamera to expose windowed
+autofocus. Fixed-focus cameras and pipelines without windowed autofocus keep
+their normal viewfinder behavior.
+
+The package shares the Plasma Camera launcher, settings and application ID.
+Switch packages with `sudo dnf swap plasma-camera uke-plasma-camera` and return
+to Fedora's version with `sudo dnf swap uke-plasma-camera plasma-camera`.
+The Uke package uses its own three-part application version.
+
+Pushes to `main` trigger a build in
+[`mcc45tr/uke-linux-unstable`](https://copr.fedorainfracloud.org/coprs/mcc45tr/uke-linux-unstable/package/uke-plasma-camera/).
+The build runs the focus window geometry test, validates the desktop and
+AppStream files, and checks the executable's version output. Locally,
+`make -f .copr/Makefile srpm outdir=/path/to/output` prepares the same source RPM.
+
+Advance the application version and AppStream release entry for each release.
+The RPM release remains `1%{?dist}`.

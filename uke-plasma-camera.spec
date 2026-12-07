@@ -1,0 +1,81 @@
+%global upstream_name plasma-camera
+%global upstream_version 26.11.90
+%global upstream_release 1
+%global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
+
+Name:          uke-plasma-camera
+Version:       1.0.0
+Release:       1%{?dist}
+License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
+Summary:       Plasma Camera with Uke viewfinder and focus patches
+URL:           https://github.com/MCC45TR/uke-plasma-camera
+
+Source0:       https://src.fedoraproject.org/repo/pkgs/%{upstream_name}/%{upstream_name}-%{upstream_version}.tar.xz/sha512/%{upstream_sha512}/%{upstream_name}-%{upstream_version}.tar.xz
+
+Patch1:        0001-follow-viewfinder-output-orientation.patch
+Patch2:        0002-label-cameras-by-location.patch
+Patch3:        0003-focus-at-the-tapped-position.patch
+Patch4:        0004-report-the-uke-package-version.patch
+
+ExcludeArch:   s390x ppc64le
+Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
+Conflicts:     %{upstream_name}
+
+BuildRequires: extra-cmake-modules
+BuildRequires: gcc-c++
+BuildRequires: kf6-rpm-macros
+BuildRequires: desktop-file-utils
+BuildRequires: libappstream-glib
+
+BuildRequires: cmake(Qt6Core)
+BuildRequires: cmake(Qt6Quick)
+BuildRequires: cmake(Qt6Test)
+BuildRequires: cmake(Qt6Gui)
+BuildRequires: cmake(Qt6Svg)
+BuildRequires: cmake(Qt6QuickControls2)
+BuildRequires: cmake(Qt6Widgets)
+BuildRequires: cmake(Qt6Sensors)
+BuildRequires: cmake(Qt6Multimedia)
+
+BuildRequires: cmake(KF6Kirigami)
+BuildRequires: cmake(KF6CoreAddons)
+BuildRequires: cmake(KF6I18n)
+BuildRequires: cmake(KF6Config)
+
+BuildRequires: pkgconfig(libcamera) >= 0.8
+BuildRequires: pkgconfig(exiv2)
+BuildRequires: pkgconfig(wayland-client) >= 1.20
+
+%description
+Plasma Camera with screen-relative viewfinder and photo orientation,
+built-in camera labels and tap-to-focus on cameras that expose windowed
+autofocus through libcamera.
+
+%prep
+printf '%%s  %%s\n' '%{upstream_sha512}' '%{SOURCE0}' | sha512sum --check --strict
+%autosetup -p1 -n %{upstream_name}-%{upstream_version}
+
+%build
+%cmake_kf6 -DBUILD_TESTING=ON -DCMAKE_REQUIRE_FIND_PACKAGE_Wayland=ON -DUKE_PLASMA_CAMERA_VERSION=%{version}
+%cmake_build
+
+%install
+%cmake_install
+%find_lang %{upstream_name} --with-man --with-qt --all-name
+
+%check
+%ctest
+desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.plasma.camera.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.kde.plasma.camera.appdata.xml
+QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep -Fx 'plasma-camera %{version}'
+
+%files -f %{upstream_name}.lang
+%license LICENSES/*
+%{_bindir}/plasma-camera
+%{_kf6_datadir}/applications/org.kde.plasma.camera.desktop
+%{_metainfodir}/org.kde.plasma.camera.appdata.xml
+%{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
+
+%changelog
+* Mon Dec 07 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.0.0-1
+- Package Plasma Camera with Uke viewfinder rotation, camera labels and tap-to-focus patches.
