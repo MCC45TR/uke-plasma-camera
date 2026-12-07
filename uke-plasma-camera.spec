@@ -4,7 +4,7 @@
 %global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
 
 Name:          uke-plasma-camera
-Version:       1.0.0
+Version:       1.1.0
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Plasma Camera with Uke viewfinder and focus patches
@@ -16,6 +16,7 @@ Patch1:        0001-follow-viewfinder-output-orientation.patch
 Patch2:        0002-label-cameras-by-location.patch
 Patch3:        0003-focus-at-the-tapped-position.patch
 Patch4:        0004-report-the-uke-package-version.patch
+Patch5:        0005-add-pro-controls-and-photo-quality.patch
 
 ExcludeArch:   s390x ppc64le
 Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
@@ -48,8 +49,8 @@ BuildRequires: pkgconfig(wayland-client) >= 1.20
 
 %description
 Plasma Camera with screen-relative viewfinder and photo orientation,
-built-in camera labels and tap-to-focus on cameras that expose windowed
-autofocus through libcamera.
+built-in camera labels, support for manual camera controls and JPEG quality,
+and tap-to-focus through libcamera or the POCO Pad X1 rear lens driver.
 
 %prep
 printf '%%s  %%s\n' '%{upstream_sha512}' '%{SOURCE0}' | sha512sum --check --strict
@@ -77,5 +78,10 @@ QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep 
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Mon Dec 07 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.1.0-1
+- Add shutter, sensor gain, contrast, saturation and JPEG quality controls.
+- Use the POCO Pad X1 rear lens for touch autofocus when the simple IPA lacks AF windows.
+- Save a single valid full-size frame with JPEG quality 90 by default.
+
 * Mon Dec 07 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.0.0-1
 - Package Plasma Camera with Uke viewfinder rotation, camera labels and tap-to-focus patches.

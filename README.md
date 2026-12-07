@@ -8,9 +8,14 @@ libraries are runtime dependencies.
 
 The patches follow the screen direction in the viewfinder and still captures,
 label built-in cameras by location, and support tapping a point on the
-viewfinder to focus it. Tap-to-focus requires libcamera to expose windowed
-autofocus. Fixed-focus cameras and pipelines without windowed autofocus keep
-their normal viewfinder behavior.
+viewfinder to focus it. The POCO Pad X1 rear camera also supports
+tap-to-focus with Fedora's simple libcamera pipeline. The app measures
+contrast in the tapped area and uses the kernel's V4L2 lens control.
+The front camera has fixed focus.
+
+**Pro controls** in Settings exposes shutter time, sensor gain,
+contrast and saturation when the camera supports them. **Photo quality**
+sets the JPEG quality. The default is 90.
 
 The package shares the Plasma Camera launcher, settings and application ID.
 Switch packages with `sudo dnf swap plasma-camera uke-plasma-camera` and return
