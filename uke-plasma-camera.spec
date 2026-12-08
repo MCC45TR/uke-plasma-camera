@@ -4,7 +4,7 @@
 %global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
 
 Name:          uke-plasma-camera
-Version:       1.2.0
+Version:       1.2.1
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Plasma Camera with Uke viewfinder and focus patches
@@ -19,6 +19,7 @@ Patch4:        0004-report-the-uke-package-version.patch
 Patch5:        0005-add-pro-controls-and-photo-quality.patch
 Patch6:        0006-keep-pro-and-photo-quality-dialogs-open.patch
 Patch7:        0007-add-pro-viewfinder-and-camera-controls.patch
+Patch8:        0008-lock-rear-focus-at-the-tapped-point.patch
 
 ExcludeArch:   s390x ppc64le
 Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
@@ -80,6 +81,9 @@ QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep 
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Tue Dec 08 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.2.1-1
+- Lock rear focus faster at the tapped point and accept a new target during focusing.
+
 * Tue Dec 08 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.2.0-1
 - Open Pro mode from the viewfinder and expose supported manual white balance, exposure compensation and lens position.
 - Confirm touch autofocus after the final lens move.

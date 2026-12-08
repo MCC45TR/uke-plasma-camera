@@ -10,8 +10,9 @@ The patches follow the screen direction in the viewfinder and still captures,
 label built-in cameras by location, and support tapping a point on the
 viewfinder to focus it. The POCO Pad X1 rear camera also supports
 tap-to-focus with Fedora's simple libcamera pipeline. The app measures
-contrast in the tapped area and uses the kernel's V4L2 lens control.
-The front camera has fixed focus.
+contrast near the point using the kernel's V4L2 lens control. It locks the
+lens after determining focus. Tap another point to change the target,
+including while the camera is still focusing. The front camera has fixed focus.
 
 **Pro controls** in Settings exposes shutter time, sensor gain,
 contrast and saturation when the camera supports them. **Photo quality**
@@ -24,7 +25,7 @@ The Uke package uses its own three-part application version.
 
 Pushes to `main` trigger a build in
 [`mcc45tr/uke-linux-unstable`](https://copr.fedorainfracloud.org/coprs/mcc45tr/uke-linux-unstable/package/uke-plasma-camera/).
-The build runs the focus window geometry test, validates the desktop and
+The build tests focus window geometry and the lens search, validates the desktop and
 AppStream files, and checks the executable's version output. Locally,
 `make -f .copr/Makefile srpm outdir=/path/to/output` prepares the same source RPM.
 
