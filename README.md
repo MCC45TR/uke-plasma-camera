@@ -26,6 +26,12 @@ the camera's shutter range. The timed presets keep gain automatic. Manual
 shutter, sensor gain, contrast and saturation are available on cameras
 that support them. **Photo quality** sets the JPEG quality and defaults to 90.
 
+On POCO Pad X1 the rear camera flash menu offers Auto, Off, On when taking
+a photo, and Continuous light. Timed shots use the V4L2 flash controller and
+save a frame whose capture interval fits within the strobe. Pinch on the
+viewfinder or use the lower slider for 1× to 4× digital zoom. Saved photos
+use the selected crop, and video keeps the resolution selected at start.
+
 The package shares the Plasma Camera launcher, settings and application ID.
 Switch packages with `sudo dnf swap plasma-camera uke-plasma-camera` and return
 to Fedora's version with `sudo dnf swap uke-plasma-camera plasma-camera`.
