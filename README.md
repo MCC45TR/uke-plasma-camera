@@ -18,6 +18,8 @@ The front camera defaults to **Normal**, a centered crop retaining about
 75% of the width and height. **Wide angle** uses the full view. The selection
 applies to preview, photos and video and is saved between sessions.
 
+The viewfinder toolbar gives each supported Pro adjustment its own icon.
+The Settings menu also opens the complete set of Pro controls.
 **Pro mode** offers automatic exposure and shutter presets for motion, 50 Hz
 and 60 Hz indoor lighting, and low light. The available presets depend on
 the camera's shutter range. The timed presets keep gain automatic. Manual

@@ -4,7 +4,7 @@
 %global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
 
 Name:          uke-plasma-camera
-Version:       1.3.0
+Version:       1.4.0
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Plasma Camera with Uke framing, exposure, and focus controls
@@ -23,6 +23,7 @@ Patch8:        0008-lock-rear-focus-at-the-tapped-point.patch
 Patch9:        0009-shorten-rear-focus-through-frame-timing-and-peak-fit.patch
 Patch10:       0010-use-sparse-lens-measurements-for-touch-focus.patch
 Patch11:       0011-add-front-framing-and-exposure-presets.patch
+Patch12:       0012-add-direct-pro-controls-and-faster-rear-focus.patch
 
 ExcludeArch:   s390x ppc64le
 Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
@@ -83,6 +84,10 @@ QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep 
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Wed Dec 09 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.4.0-1
+- Put individual Pro controls in the viewfinder toolbar.
+- Recheck recent rear focus locks and use observed capture timing for lens settling.
+
 * Wed Dec 09 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.3.0-1
 - Add front Normal and Wide angle modes for preview, photos, and video.
 - Add automatic and shutter-priority exposure presets to Pro mode.
