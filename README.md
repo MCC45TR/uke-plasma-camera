@@ -32,6 +32,16 @@ save a frame whose capture interval fits within the strobe. Pinch on the
 viewfinder or use the lower slider for 1× to 4× digital zoom. Saved photos
 use the selected crop, and video keeps the resolution selected at start.
 
+Use **Document** to scan pages. The app detects the page, lets you adjust
+each corner, and corrects perspective before adding the page. **Save PDF**
+writes the accumulated pages into one file.
+
+**Sensor modes** shows the media bus formats and dimensions reported by
+the camera's V4L2 subdevice. Run `plasma-camera --camera-modes` to read the
+same data as JSON. Pass a libcamera camera ID to select a single sensor.
+Frame intervals appear where the driver provides them. The active mode
+can also show timing derived from its V4L2 pixel rate and blanking controls.
+
 The package shares the Plasma Camera launcher, settings and application ID.
 Switch packages with `sudo dnf swap plasma-camera uke-plasma-camera` and return
 to Fedora's version with `sudo dnf swap uke-plasma-camera plasma-camera`.
