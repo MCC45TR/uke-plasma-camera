@@ -4,10 +4,10 @@
 %global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
 
 Name:          uke-plasma-camera
-Version:       1.2.3
+Version:       1.3.0
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
-Summary:       Plasma Camera with Uke viewfinder and focus patches
+Summary:       Plasma Camera with Uke framing, exposure, and focus controls
 URL:           https://github.com/MCC45TR/uke-plasma-camera
 
 Source0:       https://src.fedoraproject.org/repo/pkgs/%{upstream_name}/%{upstream_name}-%{upstream_version}.tar.xz/sha512/%{upstream_sha512}/%{upstream_name}-%{upstream_version}.tar.xz
@@ -22,6 +22,7 @@ Patch7:        0007-add-pro-viewfinder-and-camera-controls.patch
 Patch8:        0008-lock-rear-focus-at-the-tapped-point.patch
 Patch9:        0009-shorten-rear-focus-through-frame-timing-and-peak-fit.patch
 Patch10:       0010-use-sparse-lens-measurements-for-touch-focus.patch
+Patch11:       0011-add-front-framing-and-exposure-presets.patch
 
 ExcludeArch:   s390x ppc64le
 Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
@@ -53,9 +54,8 @@ BuildRequires: pkgconfig(exiv2)
 BuildRequires: pkgconfig(wayland-client) >= 1.20
 
 %description
-Plasma Camera with screen-relative viewfinder and photo orientation,
-built-in camera labels, support for manual camera controls and JPEG quality,
-and tap-to-focus through libcamera or the POCO Pad X1 rear lens driver.
+Plasma Camera with screen-relative orientation, front camera framing modes,
+exposure presets, manual controls, JPEG quality, and tap-to-focus.
 
 %prep
 printf '%%s  %%s\n' '%{upstream_sha512}' '%{SOURCE0}' | sha512sum --check --strict
@@ -83,6 +83,10 @@ QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep 
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Wed Dec 09 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.3.0-1
+- Add front Normal and Wide angle modes for preview, photos, and video.
+- Add automatic and shutter-priority exposure presets to Pro mode.
+
 * Wed Dec 09 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.2.3-1
 - Replace the rear touch focus sweep with a short range search and fresh confirmation.
 

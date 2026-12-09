@@ -14,9 +14,15 @@ contrast near the point using the kernel's V4L2 lens control. It locks the
 lens after determining focus. Tap another point to change the target,
 including while the camera is still focusing. The front camera has fixed focus.
 
-**Pro controls** in Settings exposes shutter time, sensor gain,
-contrast and saturation when the camera supports them. **Photo quality**
-sets the JPEG quality. The default is 90.
+The front camera defaults to **Normal**, a centered crop retaining about
+75% of the width and height. **Wide angle** uses the full view. The selection
+applies to preview, photos and video and is saved between sessions.
+
+**Pro mode** offers automatic exposure and shutter presets for motion, 50 Hz
+and 60 Hz indoor lighting, and low light. The available presets depend on
+the camera's shutter range. The timed presets keep gain automatic. Manual
+shutter, sensor gain, contrast and saturation are available on cameras
+that support them. **Photo quality** sets the JPEG quality and defaults to 90.
 
 The package shares the Plasma Camera launcher, settings and application ID.
 Switch packages with `sudo dnf swap plasma-camera uke-plasma-camera` and return
