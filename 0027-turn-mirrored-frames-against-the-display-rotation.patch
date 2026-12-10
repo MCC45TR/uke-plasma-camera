@@ -1,0 +1,64 @@
+From 01da6e2a301fb15e5c75f9862fa52f84e9e5453f Mon Sep 17 00:00:00 2001
+From: Shantil Khadatkar <89357370+Shantil-K@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 03:27:48 +0530
+Subject: [PATCH] Turn mirrored viewfinder frames against the display rotation
+
+Qt rotates a video frame before mirroring it, and the saved photo uses
+the same order. Adding the display rotation to a mirrored front camera
+frame turned it the wrong way, so portrait and reverse portrait were
+shown and saved upside down. Subtract the display rotation when the
+frame is mirrored.
+
+Signed-off-by: Shantil Khadatkar <89357370+Shantil-K@users.noreply.github.com>
+---
+ org.kde.plasma.camera.appdata.xml |  5 +++++
+ src/plasmacameramanager.cpp       | 11 +++++++++--
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/org.kde.plasma.camera.appdata.xml b/org.kde.plasma.camera.appdata.xml
+index 16840a2..fe4843d 100644
+--- a/org.kde.plasma.camera.appdata.xml
++++ b/org.kde.plasma.camera.appdata.xml
+@@ -228,6 +228,11 @@
+     <display_length compare="ge">360</display_length>
+   </requires>
+   <releases>
++    <release version="1.12.2" date="2026-12-11">
++      <description>
++        <p>Keep the front camera upright in portrait and reverse portrait, in the viewfinder and in saved photos.</p>
++      </description>
++    </release>
+     <release version="1.12.1" date="2026-12-10">
+       <description>
+         <p>Size the selfie light to the display before taking the photo.</p>
+diff --git a/src/plasmacameramanager.cpp b/src/plasmacameramanager.cpp
+index df4ab9d..bcd47b4 100644
+--- a/src/plasmacameramanager.cpp
++++ b/src/plasmacameramanager.cpp
+@@ -205,9 +205,16 @@ QSize PlasmaCameraManager::currentFrameSize() const
+     return m_currentFrame.size();
+ }
+ 
++// Qt rotates a frame before mirroring it. Turning a mirrored frame with the
++// display therefore takes the opposite direction, or quarter turns end upside down.
++static int framePresentationRotation(int cameraRotation, int displayRotation, bool mirrored)
++{
++    return (mirrored ? cameraRotation + 360 - displayRotation : cameraRotation + displayRotation) % 360;
++}
++
+ int PlasmaCameraManager::currentFrameRotation() const
+ {
+-    return (static_cast<int>(m_videoFrame.rotation()) + m_displayRotation.value_or(0)) % 360;
++    return framePresentationRotation(static_cast<int>(m_videoFrame.rotation()), m_displayRotation.value_or(0), m_videoFrame.mirrored());
+ }
+ 
+ bool PlasmaCameraManager::currentFrameMirrored() const
+@@ -850,7 +857,7 @@ void PlasmaCameraManager::processCaptureImage(const QImage &frame, int cameraRot
+     if (m_plasmaCamera->mirrorOutput()) {
+         transform.scale(-1, 1);
+     }
+-    transform.rotate((cameraRotation + m_captureDisplayRotation) % 360);
++    transform.rotate(framePresentationRotation(cameraRotation, m_captureDisplayRotation, m_plasmaCamera->mirrorOutput()));
+     const QImage image = frame.transformed(transform);
+     if (std::exchange(m_captureDocument, false)) {
+         m_documentScanner.preparePage(image);
