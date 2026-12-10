@@ -1,11 +1,11 @@
-From 436eb75868990f036e957442229a51ca7ed45b89 Mon Sep 17 00:00:00 2001
+From d700b96e3afe18f41737a76a5a9ef810b1214f45 Mon Sep 17 00:00:00 2001
 From: Uke Linux <75160848+MCC45TR@users.noreply.github.com>
-Date: Thu, 10 Dec 2026 18:19:41 +0300
+Date: Thu, 10 Dec 2026 18:25:40 +0300
 Subject: [PATCH] Scan QR and barcodes from the viewfinder
 
 ---
  org.kde.plasma.camera.appdata.xml             |  5 +
- src/CMakeLists.txt                            |  8 ++
+ src/CMakeLists.txt                            |  9 ++
  .../ui/camera/CameraExtraControls.qml         | 14 +++
  src/contents/ui/camera/CameraPage.qml         | 72 ++++++++++++++-
  src/main.cpp                                  |  1 +
@@ -14,7 +14,7 @@ Subject: [PATCH] Scan QR and barcodes from the viewfinder
  src/plasmacameramanager.cpp                   |  1 +
  src/plasmacameramanager.h                     |  4 +
  tests/barcode.cpp                             | 77 ++++++++++++++++
- 10 files changed, 304 insertions(+), 1 deletion(-)
+ 10 files changed, 305 insertions(+), 1 deletion(-)
  create mode 100644 src/plasmacamera/barcodescanner.cpp
  create mode 100644 src/plasmacamera/barcodescanner.h
  create mode 100644 tests/barcode.cpp
@@ -36,7 +36,7 @@ index f529b91..74c15b1 100644
        <description>
          <p>Keep page corners draggable when reviewing a scan over the camera viewfinder.</p>
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index 5c9602e..0e5bd32 100644
+index 5c9602e..2758de6 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
 @@ -9,6 +9,7 @@ set(plasma-camera_SRCS
@@ -63,12 +63,13 @@ index 5c9602e..0e5bd32 100644
          KF6::CoreAddons
          KF6::I18n
          KF6::ConfigGui
-@@ -99,6 +102,11 @@ install(TARGETS plasma-camera ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+@@ -99,6 +102,12 @@ install(TARGETS plasma-camera ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
  install(FILES camerasettings.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR} RENAME plasma-camera.kcfg)
  
  if(BUILD_TESTING AND NOT ANDROID)
 +    add_executable(plasma-camera-barcode-test ../tests/barcode.cpp plasmacamera/barcodescanner.cpp)
 +    target_include_directories(plasma-camera-barcode-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
++    target_compile_options(plasma-camera-barcode-test PRIVATE -fexceptions)
 +    target_link_libraries(plasma-camera-barcode-test PRIVATE Qt::Gui Qt::Test Qt6::Concurrent ZXing::ZXing)
 +    add_test(NAME plasma-camera-barcode COMMAND plasma-camera-barcode-test)
 +
