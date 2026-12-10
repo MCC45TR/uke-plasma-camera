@@ -36,6 +36,9 @@ Use **Document** to scan pages. The app detects the page, lets you adjust
 each corner, and corrects perspective before adding the page. **Save PDF**
 writes the accumulated pages into one file.
 
+Use **Scan QR or barcode** in Photo mode. The camera reads the code locally
+and shows its contents. Copy the result or open an HTTP or HTTPS link.
+
 **Sensor modes** shows the media bus formats and dimensions reported by
 the camera's V4L2 subdevice. Run `plasma-camera --camera-modes` to read the
 same data as JSON. Pass a libcamera camera ID to select a single sensor.
