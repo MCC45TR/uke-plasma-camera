@@ -42,6 +42,11 @@ and shows its contents. Copy the result or open an HTTP or HTTPS link.
 The thumbnail beside the shutter opens the most recently saved photo,
 video, or scanned PDF. From there, open it, share it, or move it to Trash.
 
+In Video mode, use **Video format** to choose a resolution and frame rate
+together. The available rates reflect the active stream and sensor modes.
+**Show measured camera FPS** displays the rate of distinct camera frames
+submitted to the encoder during recording.
+
 **Sensor modes** shows the media bus formats and dimensions reported by
 the camera's V4L2 subdevice. Run `plasma-camera --camera-modes` to read the
 same data as JSON. Pass a libcamera camera ID to select a single sensor.

@@ -4,7 +4,7 @@
 %global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
 
 Name:          uke-plasma-camera
-Version:       1.10.1
+Version:       1.11.0
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Plasma Camera with Uke framing, exposure, and focus controls
@@ -34,6 +34,7 @@ Patch19:       0019-isolate-document-corner-drag.patch
 Patch20:       0020-scan-qr-and-barcodes-from-the-viewfinder.patch
 Patch21:       0021-review-the-latest-saved-capture.patch
 Patch22:       0022-size-the-recent-capture-share-dialog.patch
+Patch23:       0023-select-video-formats-and-measure-frame-rate.patch
 
 ExcludeArch:   s390x ppc64le
 Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
@@ -98,6 +99,9 @@ QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep 
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Thu Dec 10 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.11.0-1
+- Select resolution and frame rate as a pair and optionally show measured camera FPS.
+
 * Thu Dec 10 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.10.1-1
 - Set sharing dialog geometry on its enclosing item.
 
