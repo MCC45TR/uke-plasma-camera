@@ -4,7 +4,7 @@
 %global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
 
 Name:          uke-plasma-camera
-Version:       1.8.1
+Version:       1.8.2
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Plasma Camera with Uke framing, exposure, and focus controls
@@ -30,6 +30,7 @@ Patch15:       0015-add-exposure-framing-and-capture-modes.patch
 Patch16:       0016-sync-paused-recordings-and-sample-neutral-balance.patch
 Patch17:       0017-scan-documents-and-list-v4l2-sensor-modes.patch
 Patch18:       0018-fix-document-review-and-mode-dialog-layout.patch
+Patch19:       0019-isolate-document-corner-drag.patch
 
 ExcludeArch:   s390x ppc64le
 Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
@@ -92,6 +93,9 @@ QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep 
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Thu Dec 10 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.8.2-1
+- Stop viewfinder gestures from interrupting page corner dragging during review.
+
 * Thu Dec 10 2026 Uke Linux <75160848+MCC45TR@users.noreply.github.com> - 1.8.1-1
 - Restore document preview sizing and corner dragging in the review dialog.
 - Keep the V4L2 sensor mode list scrollable.
