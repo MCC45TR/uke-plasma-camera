@@ -18,6 +18,9 @@ The front camera defaults to **Normal**, a centered crop retaining about
 75% of the width and height. **Wide angle** uses the full view. The selection
 applies to preview, photos and video and is saved between sessions.
 
+Enable **Selfie light** in front-camera Photo mode to show a momentary white
+screen during the shot. The option uses the current display brightness.
+
 The viewfinder toolbar gives each supported Pro adjustment its own icon.
 The Settings menu also opens the complete set of Pro controls.
 **Pro mode** offers automatic exposure and shutter presets for motion, 50 Hz
