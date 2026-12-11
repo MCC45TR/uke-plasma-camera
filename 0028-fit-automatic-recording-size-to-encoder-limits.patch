@@ -1,0 +1,48 @@
+diff --git a/src/plasmacameramanager.cpp b/src/plasmacameramanager.cpp
+index bcd47b4..fd776a1 100644
+--- a/src/plasmacameramanager.cpp
++++ b/src/plasmacameramanager.cpp
+@@ -22,6 +22,8 @@
+ #endif
+ 
+ #include <exiv2/exiv2.hpp>
++#include <algorithm>
++#include <cmath>
+ #include <memory>
+ #include <utility>
+ 
+@@ -39,6 +41,25 @@ QSize recordingResolution(PlasmaCameraManager::Resolution resolution)
+     }
+     return {};
+ }
++
++// Encoders refuse full sensor frames: hardware H.264 accepts at most 4096 pixels
++// per side, OpenH264 about 9.4 megapixels. Automatic recording therefore scales the
++// framing down to UHD area, keeping its aspect ratio and macroblock alignment.
++QSize automaticRecordingResolution(const QSize &framing)
++{
++    const int width = std::max(framing.width(), framing.height());
++    const int height = std::min(framing.width(), framing.height());
++    if (width <= 0 || height <= 0) {
++        return {};
++    }
++    constexpr double maximumSide = 4096;
++    constexpr double maximumArea = 3840.0 * 2160.0;
++    const double scale = std::min({1.0, maximumSide / width, std::sqrt(maximumArea / (double(width) * height))});
++    if (scale >= 1.0) {
++        return {};
++    }
++    return QSize(std::max(16, int(width * scale) / 16 * 16), std::max(16, int(height * scale) / 16 * 16));
++}
+ }
+ 
+ PlasmaCameraManager::PlasmaCameraManager(QObject *parent)
+@@ -660,7 +681,7 @@ void PlasmaCameraManager::updateRecorderSettings()
+ 
+     // Set the resolution
+     const Resolution resolution = availableVideoResolutions().contains(m_videoResolution) ? m_videoResolution : ResolutionAuto;
+-    m_recorder->setVideoResolution(recordingResolution(resolution));
++    m_recorder->setVideoResolution(resolution == ResolutionAuto ? automaticRecordingResolution(m_videoFrame.size()) : recordingResolution(resolution));
+ 
+     // Set the frame rate (let recorder decide)
+     // m_recorder->setVideoFrameRate(m_videoRecordingFps);

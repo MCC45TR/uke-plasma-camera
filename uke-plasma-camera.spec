@@ -4,7 +4,7 @@
 %global upstream_sha512 6f887b791b605a6abaa64cd0bd9c37278f9617c2755bbb734e5cc1963476c95882b4e47670ddaf7fd9c45d2cde1885afcd7e06e6f53c3c0f26d63c44aa126c9d
 
 Name:          uke-plasma-camera
-Version:       1.12.2
+Version:       1.12.3
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Plasma Camera with Uke framing, exposure, and focus controls
@@ -39,6 +39,8 @@ Patch24:       0024-size-frame-rate-options-with-their-picker.patch
 Patch25:       0025-illuminate-front-still-captures-with-the-display.patch
 Patch26:       0026-size-the-selfie-light-to-the-active-screen.patch
 Patch27:       0027-turn-mirrored-frames-against-the-display-rotation.patch
+Patch28:       0028-fit-automatic-recording-size-to-encoder-limits.patch
+Patch29:       0029-turn-recorded-frames-like-still-captures.patch
 
 ExcludeArch:   s390x ppc64le
 Provides:      %{upstream_name} = %{upstream_version}-%{upstream_release}%{?dist}
@@ -103,6 +105,10 @@ QT_QPA_PLATFORM=offscreen %{buildroot}%{_bindir}/plasma-camera --version | grep 
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Fri Dec 11 2026 Shantil Khadatkar <89357370+Shantil-K@users.noreply.github.com> - 1.12.3-1
+- Fit automatic recording size to encoder limits.
+- Turn recorded frames like still captures.
+
 * Fri Dec 11 2026 Shantil Khadatkar <89357370+Shantil-K@users.noreply.github.com> - 1.12.2-1
 - Turn mirrored front camera frames against the display rotation in portrait.
 
