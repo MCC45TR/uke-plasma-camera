@@ -1,0 +1,87 @@
+diff --git a/org.kde.plasma.camera.appdata.xml b/org.kde.plasma.camera.appdata.xml
+index fe4843d..c6571f4 100644
+--- a/org.kde.plasma.camera.appdata.xml
++++ b/org.kde.plasma.camera.appdata.xml
+@@ -228,6 +228,11 @@
+     <display_length compare="ge">360</display_length>
+   </requires>
+   <releases>
++    <release version="1.12.3" date="2026-12-11">
++      <description>
++        <p>Record video again: automatic size fits the encoder limits, and recordings are turned like photos.</p>
++      </description>
++    </release>
+     <release version="1.12.2" date="2026-12-11">
+       <description>
+         <p>Keep the front camera upright in portrait and reverse portrait, in the viewfinder and in saved photos.</p>
+diff --git a/src/plasmacameramanager.cpp b/src/plasmacameramanager.cpp
+index fd776a1..fcef238 100644
+--- a/src/plasmacameramanager.cpp
++++ b/src/plasmacameramanager.cpp
+@@ -431,11 +431,22 @@ void PlasmaCameraManager::startRecordingVideo()
+     } else if (m_videoFrame.size().height() > m_videoFrame.size().width()) {
+         m_recordingFrameSize.transpose();
+     }
++    // The encoder ignores frame rotation and orientation metadata, so recordings
++    // are turned like still captures: mirrored, then rotated for the display
++    // orientation at the start of the recording.
++    m_recordingTransform = QTransform();
++    if (m_plasmaCamera->mirrorOutput()) {
++        m_recordingTransform.scale(-1, 1);
++    }
++    const int recordingRotation = framePresentationRotation(static_cast<int>(m_plasmaCamera->softwareRotationDegrees()),
++                                                            m_displayRotation.value_or(static_cast<int>(m_orientationSensorDegrees)),
++                                                            m_plasmaCamera->mirrorOutput());
++    m_recordingTransform.rotate(recordingRotation);
++    m_recorder->setVideoResolution(recordingRotation % 180 ? m_recordingFrameSize.transposed() : m_recordingFrameSize);
+     m_recordingClock.invalidate();
+ 
+-    // Set the correct rotation metadata prior to recording
++    // Frames already carry the recording orientation.
+     QMediaMetaData metaData;
+-    metaData.insert(QMediaMetaData::Orientation, outputOrientationDegrees());
+     metaData.insert(QMediaMetaData::Date, QDateTime::currentDateTime());
+     m_recorder->setMetaData(metaData);
+ 
+@@ -1056,14 +1067,14 @@ void PlasmaCameraManager::processVideoFrame()
+     if (m_lastVideoTimestamp >= 0 && timestamp - m_lastVideoTimestamp < frameLengthUs / 2) {
+         return;
+     }
+-    QVideoFrame recordingFrame = m_videoFrame;
+-    if (m_videoStabilization || recordingFrame.size() != m_recordingFrameSize) {
+-        recordingFrame = QVideoFrame(m_videoStabilization
+-            ? stabilizeVideoFrame(m_currentFrame)
+-            : m_currentFrame.scaled(m_recordingFrameSize, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+-        recordingFrame.setRotation(m_videoFrame.rotation());
+-        recordingFrame.setMirrored(m_videoFrame.mirrored());
++    QImage recordingImage = m_videoStabilization ? stabilizeVideoFrame(m_currentFrame) : m_currentFrame;
++    if (recordingImage.size() != m_recordingFrameSize) {
++        recordingImage = recordingImage.scaled(m_recordingFrameSize, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
++    }
++    if (!m_recordingTransform.isIdentity()) {
++        recordingImage = recordingImage.transformed(m_recordingTransform);
+     }
++    QVideoFrame recordingFrame(recordingImage);
+     recordingFrame.setStartTime(timestamp);
+     recordingFrame.setEndTime(timestamp + frameLengthUs - 1);
+ 
+diff --git a/src/plasmacameramanager.h b/src/plasmacameramanager.h
+index 7cef9db..a628132 100644
+--- a/src/plasmacameramanager.h
++++ b/src/plasmacameramanager.h
+@@ -10,6 +10,7 @@
+ #include <QOrientationSensor>
+ #include <QPointer>
+ #include <QQmlEngine>
++#include <QTransform>
+ #include <QtMultimedia>
+ #include <QWindow>
+ 
+@@ -334,6 +335,7 @@ private:
+     QImage m_currentFrame;
+     QVideoFrame m_videoFrame;
+     QSize m_recordingFrameSize;
++    QTransform m_recordingTransform;
+     QElapsedTimer m_recordingClock;
+     qint64 m_prePauseRecordingUs = 0;
+     qint64 m_lastVideoTimestamp = -1;
